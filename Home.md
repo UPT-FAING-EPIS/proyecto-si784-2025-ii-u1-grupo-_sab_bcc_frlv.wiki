@@ -1,22 +1,23 @@
-# UNIVERSIDAD PRIVADA DE TACNA  
+# UNIVERSIDAD PRIVADA DE TACNA
 
 ## FACULTAD DE INGENIERÍA  
-### Escuela Profesional de Ingeniería de Sistemas  
-
-**Curso:** Calidad y Pruebas de Software  
-**Docente:** Mag. Patrick Cuadros Quiroga  
-
-**Integrantes:**  
-- Sebastian Arce Bracamonte (2019062886)  
-- Chata Choque, Brant Antony (2020067577)  
-- Renzo Fernando Loyola Vilca Choque (2021072615)  
-
-**Lugar y Fecha:**  
-Tacna – Perú, 2025  
+### Escuela Profesional de Ingeniería de Sistemas
 
 ---
 
-# Desarrollo de un sistema híbrido en C++ y Python basado en Machine Learning para la detección y supresión automática de keyloggers en entornos Windows  
+# Sistema web con integración de Machine Learning para la detección anticipada de keyloggers en instituciones educativas - 2025
+
+**Curso:** Calidad y Pruebas de Software  
+**Docente:** Ing. Patrick Cuadros Quiroga Rodríguez  
+
+**Integrantes:**  
+- Brant Antony Chata Choque (2019062886)  
+- Sebastian Arce Bracamonte (2020067577)  
+
+**Tacna – Perú**  
+**2025**
+
+---
 
 ## Documento de Visión  
 **Versión 1.0**
@@ -24,142 +25,226 @@ Tacna – Perú, 2025
 ---
 
 ## CONTROL DE VERSIONES
+
 | Versión | Hecha por | Revisada por | Aprobada por | Fecha     | Motivo           |
-|---------|-----------|--------------|--------------|-----------|------------------|
-| 1.0     | SAB       | BCC          | FRLV         | 16/8/2025 | Primera Versión  |
+|--------|-----------|--------------|---------------|-----------|------------------|
+| 1.0    | SAB       | SAB          | SAB           | 20/08/2025| Primera versión  |
 
 ---
 
 ## ÍNDICE GENERAL
+
 1. Introducción  
    1.1 Propósito  
    1.2 Alcance  
    1.3 Definiciones, Siglas y Abreviaturas  
    1.4 Referencias  
-
 2. Visión General  
    2.1 Posicionamiento  
    2.2 Oportunidad de Negocio  
    2.3 Definición del Problema  
-
 3. Descripción de los Interesados y Usuarios  
    3.1 Resumen de los Interesados  
    3.2 Resumen de los Usuarios  
    3.3 Entorno del Usuario  
-
 4. Vista General del Proyecto  
    4.1 Perspectiva del Producto  
    4.2 Resumen de Capacidades  
    4.3 Suposiciones y Dependencias  
-
 5. Características del Proyecto  
-
 6. Restricciones  
-
 7. Satisfacción al Cliente  
+8. Rangos de Calidad  
+9. Precedencia y Prioridad  
+10. Otros Requerimientos del Producto  
+11. Conclusiones  
+12. Recomendaciones  
 
 ---
 
 ## 1. Introducción
 
 ### 1.1 Propósito
-Este documento articula la visión integral del sistema híbrido en C++ y Python con Machine Learning para la detección y supresión automática de keyloggers en entornos Windows. Se busca alinear los objetivos técnicos y de seguridad con las necesidades de los usuarios, asegurando una solución robusta, innovadora y escalable en ciberseguridad preventiva.
+
+El propósito de este documento es proporcionar una visión detallada del sistema de detección de keyloggers que se está desarrollando. Esto incluye la justificación del proyecto, los objetivos a alcanzar y las expectativas de resultados. Se busca alinear los intereses de todas las partes involucradas, definir cómo funcionará el sistema y asegurar que satisfaga las necesidades de las instituciones educativas, mejorando su seguridad cibernética.
 
 ### 1.2 Alcance
+
 El sistema se enfocará en:
-- Monitoreo de procesos, tráfico de red y registros de teclado.  
-- Identificación de comportamientos sospechosos en tiempo real.  
-- Clasificación automática de procesos mediante modelos de ML.  
-- Supresión inmediata de keyloggers detectados y cuarentena de sus archivos.  
-- Validación experimental en entornos virtualizados seguros (VirtualBox + Cuckoo Sandbox).  
+
+- **Monitoreo en Tiempo Real:** Vigilancia continua de procesos y tráfico de teclado.
+- **Detección Automática:** Algoritmos de ML para identificar patrones sospechosos.
+- **Clasificación y Respuesta:** Cuarentena y alertas automáticas.
+- **Interacción con Usuarios:** Interfaces intuitivas para todo tipo de usuarios.
+- **Capacitación y Soporte:** Formación y asistencia técnica continua.
 
 ### 1.3 Definiciones, Siglas y Abreviaturas
-- **ML:** Machine Learning.  
-- **C++:** Lenguaje de programación de bajo nivel usado para módulos de monitoreo.  
-- **Python:** Lenguaje de programación de alto nivel para la implementación de modelos de ML.  
-- **Keylogger:** Software malicioso diseñado para registrar pulsaciones de teclado.  
-- **API Hook:** Técnica para interceptar funciones del sistema.  
+
+- **ML:** Machine Learning  
+- **C++:** Lenguaje de programación de bajo nivel  
+- **Python:** Lenguaje de programación de alto nivel  
+- **Keylogger:** Software malicioso para registrar teclas  
+- **API Hook:** Técnica para interceptar funciones del sistema  
 
 ### 1.4 Referencias
-- Bishop, M. *Computer Security: Art and Science*.  
-- Papers IEEE y Scopus sobre detección de malware con ML.  
-- Documentación de Pybind11 y Named Pipes en Windows.  
+
+- CISA (2020). *Guide to Keyloggers*
+- Stojanovic, J. et al. (2021). *Machine Learning for Cybersecurity – A Systematic Review*, *International Journal of Information Security*, 20(5), 445–460.
+- Smith, J. (2022). *Cybersecurity Best Practices for Educational Institutions*, *Educational Technology Magazine*, 22(3), 34–39.
+- NIST (2018). *Framework for Improving Critical Infrastructure Cybersecurity*
 
 ---
 
 ## 2. Visión General
 
 ### 2.1 Posicionamiento
-El sistema se presenta como una herramienta avanzada de ciberseguridad, orientada a detectar keyloggers incluso en sus versiones polimórficas, superando las limitaciones de los antivirus tradicionales basados en firmas.
+
+Este sistema se posiciona como una solución **proactiva**, **adaptativa** e **integrada** para instituciones educativas, ofreciendo:
+
+- Detección en tiempo real con ML
+- Aprendizaje continuo
+- Interfaz intuitiva para usuarios no técnicos
+- Integración con infraestructura existente
 
 ### 2.2 Oportunidad de Negocio
-Con el incremento de ataques de robo de credenciales y espionaje corporativo, este sistema representa un valor estratégico tanto para usuarios finales como para empresas que requieran seguridad proactiva contra amenazas invisibles.
+
+- Aumento de amenazas en entornos educativos
+- Demanda creciente en ciberseguridad
+- Posibilidad de modelo de negocio por suscripción
+- Potencial para alianzas estratégicas
 
 ### 2.3 Definición del Problema
-Los keyloggers actúan de manera oculta en Windows, disfrazándose de procesos legítimos y evadiendo sistemas de protección tradicionales. El problema radica en la falta de soluciones que detecten comportamientos anómalos en tiempo real, lo que expone información crítica como contraseñas y datos financieros.
+
+- Robo de información sensible
+- Falta de concientización en seguridad
+- Limitaciones de soluciones convencionales
+- Impacto en reputación institucional
 
 ---
 
 ## 3. Descripción de los Interesados y Usuarios
 
 ### 3.1 Resumen de los Interesados
-- **Docente y asesores académicos:** Supervisan la viabilidad y cumplimiento de objetivos.  
-- **Empresas/Usuarios:** Se beneficiarán del uso del sistema para reforzar su seguridad digital.  
+
+- **Administración Institucional**
+- **Docentes y Personal Académico**
+- **Personal de TI**
+- **Estudiantes**
+- **Proveedores de Tecnología**
 
 ### 3.2 Resumen de los Usuarios
-- **Administrador de Seguridad:** Responsable de la configuración del sistema y validación de resultados.  
-- **Usuarios Finales:** Obtendrán protección automática sin necesidad de conocimientos técnicos avanzados.  
+
+- **Administrador de Seguridad**
+- **Usuarios Finales (Docentes/Administrativos)**
+- **Estudiantes (beneficiarios indirectos)**
 
 ### 3.3 Entorno del Usuario
-El sistema se usará en **Windows 10/11**, con requisitos mínimos de **CPU Intel i5, 8 GB RAM y 200 MB de espacio libre**.
+
+- **Infraestructura tecnológica compatible**
+- **Uso de plataformas digitales**
+- **Cultura institucional respecto a la tecnología y ciberseguridad**
 
 ---
 
 ## 4. Vista General del Proyecto
 
 ### 4.1 Perspectiva del Producto
-Un sistema híbrido que combina:
-- C++ para bajo nivel (captura de procesos, hooks, tráfico).  
-- Python para análisis y ML.  
-- Comunicación en tiempo real mediante Named Pipes o Pybind11.  
+
+- Detección en tiempo real
+- Algoritmos de ML
+- Interfaz intuitiva
+- Escalabilidad y extensibilidad
+- Informes automáticos
 
 ### 4.2 Resumen de Capacidades
-| Capacidad            | Beneficio                                         |
-|----------------------|---------------------------------------------------|
-| Detección en tiempo real | Previene robo de datos sensibles.              |
-| Clasificación ML     | Diferencia procesos legítimos vs. maliciosos.     |
-| Supresión automática | Finaliza procesos sospechosos y mueve archivos a cuarentena. |
-| Informes y Alertas   | Genera reportes para administradores de seguridad.|
-| Integración híbrida  | Aprovecha la velocidad de C++ y la flexibilidad de Python. |
+
+| Capacidad               | Descripción |
+|-------------------------|-------------|
+| Detección Proactiva     | ML en tiempo real |
+| Automatización de Respuestas | Aislamiento y alertas |
+| Análisis de Datos       | Métricas e insights |
+| Capacitaciones Integradas | Módulos de formación |
+| Documentación y Soporte | Manuales y asistencia técnica |
 
 ### 4.3 Suposiciones y Dependencias
-- El sistema se ejecuta en Windows con permisos de administrador.  
-- Se requiere conexión a internet para entrenar/actualizar modelos.  
-- El desempeño depende de librerías externas como scikit-learn, XGBoost, Pybind11.  
+
+- Supuestos: Infraestructura básica, disposición al cambio, rendimiento adecuado de ML  
+- Dependencias: Mantenimiento continuo, colaboración institucional, formación
 
 ---
 
 ## 5. Características del Proyecto
-- **Usabilidad:** Interfaz sencilla para monitorear procesos y reportes.  
-- **Consistencia:** Estructura uniforme en reportes y notificaciones.  
-- **Disponibilidad:** Operación continua en segundo plano.  
-- **Seguridad:** Cifrado en logs y comunicaciones.  
-- **Mantenibilidad:** Código modular en C++/Python.  
-- **Inmediatez:** Respuesta de detección en menos de 2 segundos.  
+
+- **Monitoreo Continuo**
+- **Interfaz Amigable**
+- **Adaptabilidad**
+- **Reportes Personalizados**
+- **Integración con herramientas existentes**
 
 ---
 
 ## 6. Restricciones
-- Tiempo de desarrollo: 6 meses.  
-- Equipo de máximo 3 integrantes.  
-- Presupuesto limitado a software libre y hardware existente.  
+
+- Recursos tecnológicos limitados
+- Necesidad de capacitación
+- Presupuesto restringido
+- Normativas legales
+- Dependencia tecnológica
 
 ---
 
 ## 7. Satisfacción al Cliente
-Se medirá por:  
-- Precisión del modelo (>95%).  
-- Baja tasa de falsos positivos (<5%).  
-- Supresión exitosa de keyloggers.  
+
+- **Encuestas periódicas**
+- **Formación continua**
+- **Retroalimentación activa**
+- **Compromiso con mejoras continuas**
+
+---
+
+## 8. Rangos de Calidad
+
+- **Confiabilidad:** 99% de disponibilidad  
+- **Eficiencia:** Tiempo real sin sobrecargar CPU  
+- **Seguridad:** Cifrado de logs, acceso restringido  
+- **Mantenibilidad:** Código modular y documentado  
+- **Usabilidad:** Interfaces intuitivas
+
+---
+
+## 9. Precedencia y Prioridad
+
+| Código | Requerimiento                       | Prioridad  |
+|--------|-------------------------------------|------------|
+| RF01   | Captura de procesos activos         | Alta       |
+| RF02   | Monitoreo de hooks de teclado       | Muy Alta   |
+| RF03   | Análisis de tráfico de red          | Alta       |
+| RF04   | Clasificación ML de procesos        | Muy Alta   |
+| RF05   | Supresión automática de keyloggers  | Muy Alta   |
+| RF06   | Reportes y métricas de detección    | Alta       |
+
+---
+
+## 10. Otros Requerimientos del Producto
+
+- **Cumplimiento legal**
+- **Formato de logs (JSON)**
+- **Compatibilidad con Windows 10/11 (64-bit)**
+- **Autenticación y cifrado (AES)**
+
+---
+
+## 11. Conclusiones
+
+El sistema híbrido en **C++ y Python** con técnicas de **Machine Learning** representa una solución innovadora y eficiente contra amenazas cibernéticas como los keyloggers. Su enfoque proactivo fortalecerá la confianza digital en entornos educativos, cumpliendo requerimientos técnicos y de usabilidad.
+
+---
+
+## 12. Recomendaciones
+
+- **Mantenimiento y actualización continua**
+- **Capacitación periódica**
+- **Auditorías de seguridad**
+- **Fomentar una cultura de ciberseguridad**
 
 ---
